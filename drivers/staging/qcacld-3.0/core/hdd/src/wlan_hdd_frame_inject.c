@@ -357,6 +357,7 @@ static QDF_STATUS hdd_create_injection_request(struct hdd_frame_inject_ioctl *io
 	injection_req->process_time = 0;
 	injection_req->complete_time = 0;
 	injection_req->tx_rate = ioctl_data->tx_rate;
+	injection_req->chanfreq = 0;
 	injection_req->timestamp = qdf_get_log_timestamp();
 	injection_req->session_id = hdd_get_next_session_id();
 
@@ -831,6 +832,7 @@ int hdd_frame_inject_netlink(struct wiphy *wiphy, struct wireless_dev *wdev,
 	req->tx_flags = tx_flags;
 	req->retry_count = retry_count;
 	req->tx_rate = tx_rate;
+	req->chanfreq = 0;
 	req->timestamp = qdf_get_log_timestamp();
 	req->session_id = hdd_get_next_session_id();
 	/* Initialize timing fields for performance monitoring */

@@ -25,6 +25,7 @@
 #include <cds_utils.h>
 #include "wlan_hdd_rx_monitor.h"
 #include "ol_txrx.h"
+#include "cdp_txrx_mon.h"
 #ifdef FEATURE_FRAME_INJECTION_SUPPORT
 #include "wlan_hdd_frame_inject.h"
 #endif
@@ -64,6 +65,9 @@ void hdd_rx_monitor_callback(ol_osif_vdev_handle context,
 	while (skb) {
 		skb_next = skb->next;
 		skb->dev = adapter->dev;
+		skb->pkt_type = PACKET_OTHERHOST;
+		skb->protocol = htons(ETH_P_802_2);
+		skb_reset_mac_header(skb);
 
 		++adapter->hdd_stats.tx_rx_stats.rx_packets[cpu_index];
 		++adapter->stats.rx_packets;
@@ -163,7 +167,6 @@ int hdd_enable_monitor_mode(struct net_device *dev)
 int hdd_disable_monitor_mode(struct net_device *dev)
 {
 	void *soc = cds_get_context(QDF_MODULE_ID_SOC);
-	uint8_t vdev_id;
 	int ret;
 #ifdef FEATURE_FRAME_INJECTION_SUPPORT
 	struct hdd_adapter *adapter = WLAN_HDD_GET_PRIV_PTR(dev);
@@ -171,9 +174,6 @@ int hdd_disable_monitor_mode(struct net_device *dev)
 
 	hdd_enter_dev(dev);
 
-	vdev_id = cdp_get_mon_vdev_from_pdev(soc, OL_TXRX_PDEV_ID);
-	if (vdev_id < 0)
-		return -EINVAL;
 
 #ifdef FEATURE_FRAME_INJECTION_SUPPORT
 	/* Disable frame injection when monitor mode is disabled */
@@ -185,7 +185,7 @@ int hdd_disable_monitor_mode(struct net_device *dev)
 	}
 #endif
 
-	ret = cdp_set_monitor_mode(soc, vdev_id, true);
+	ret = cdp_reset_monitor_mode(soc, OL_TXRX_PDEV_ID, false);
 
 	return ret;
 }

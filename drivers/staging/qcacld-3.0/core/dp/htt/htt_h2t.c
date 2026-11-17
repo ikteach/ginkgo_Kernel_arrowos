@@ -534,6 +534,23 @@ QDF_STATUS htt_h2t_rx_ring_cfg_msg_ll(struct htt_pdev_t *pdev)
 	enable_ppdu_start = 0;
 	enable_ppdu_end = 0;
 #endif
+#ifdef FEATURE_MONITOR_MODE_SUPPORT
+	/*
+	 * The RX ring is configured before a concurrent monitor vdev is
+	 * created. Keep the monitor metadata enabled for this build so a
+	 * later STA + Monitor interface combination receives full frames.
+	 */
+	enable_ctrl_data  = 1;
+	enable_mgmt_data  = 1;
+	enable_null_data  = 1;
+	enable_phy_data   = 1;
+	enable_hdr        = 1;
+	enable_ppdu_start = 1;
+	enable_ppdu_end   = 1;
+	QDF_TRACE(QDF_MODULE_ID_HTT, QDF_TRACE_LEVEL_INFO,
+		  "%s : %d Concurrent monitor RX metadata enabled\n",
+		  __func__, __LINE__);
+#else
 	if (QDF_GLOBAL_MONITOR_MODE == cds_get_conparam()) {
 		enable_ctrl_data  = 1;
 		enable_mgmt_data  = 1;
@@ -547,6 +564,7 @@ QDF_STATUS htt_h2t_rx_ring_cfg_msg_ll(struct htt_pdev_t *pdev)
 			  "%s : %d Monitor mode is enabled\n",
 			  __func__, __LINE__);
 	}
+#endif
 
 	htt_rx_enable_ppdu_end(&enable_ppdu_end);
 	HTT_RX_RING_CFG_ENABLED_802_11_HDR_SET(*msg_word, enable_hdr);

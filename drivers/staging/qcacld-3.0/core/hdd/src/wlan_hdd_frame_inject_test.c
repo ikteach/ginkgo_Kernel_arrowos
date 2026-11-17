@@ -126,6 +126,7 @@ static QDF_STATUS hdd_injection_test_create_request(uint8_t *frame_data,
 	injection_req->tx_flags = 0;
 	injection_req->retry_count = 0;
 	injection_req->tx_rate = 0;
+	injection_req->chanfreq = 0;
 	injection_req->timestamp = qdf_get_log_timestamp();
 	injection_req->session_id = 1;
 

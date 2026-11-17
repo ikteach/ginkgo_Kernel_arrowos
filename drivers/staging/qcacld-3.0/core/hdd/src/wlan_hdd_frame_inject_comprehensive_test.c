@@ -260,6 +260,7 @@ static QDF_STATUS hdd_test_performance_under_load(struct hdd_adapter *adapter,
 		test_req->tx_flags = 0;
 		test_req->retry_count = 0;
 		test_req->tx_rate = 0;
+		test_req->chanfreq = 0;
 		test_req->session_id = 60000 + i;
 
 		frame_start_time = qdf_get_log_timestamp();
@@ -429,6 +430,7 @@ static QDF_STATUS hdd_test_stability_extended_operation(struct hdd_adapter *adap
 		test_req->tx_flags = 0;
 		test_req->retry_count = 0;
 		test_req->tx_rate = 0;
+		test_req->chanfreq = 0;
 		test_req->timestamp = current_time;
 		test_req->session_id = 70000 + total_frames_sent;
 

@@ -180,6 +180,7 @@ enum hdd_frame_inject_tx_flags {
  * @tx_flags: Transmission flags (enum hdd_frame_inject_tx_flags)
  * @retry_count: Number of retries (0-15)
  * @tx_rate: Transmission rate in 100kbps units (optional)
+ * @chanfreq: Requested transmission frequency in MHz (optional)
  * @timestamp: Request timestamp
  * @session_id: Session identifier for tracking
  * @node: List node for queueing
@@ -190,6 +191,7 @@ struct inject_frame_req {
 	uint32_t tx_flags;
 	uint8_t retry_count;
 	uint32_t tx_rate;
+	uint32_t chanfreq;
 	uint64_t timestamp;
 	uint32_t session_id;
 	qdf_list_node_t node;

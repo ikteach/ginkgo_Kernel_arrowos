@@ -381,6 +381,7 @@ QDF_STATUS hdd_test_injection_end_to_end(struct hdd_context *hdd_ctx)
 	test_req->tx_flags = 0;
 	test_req->retry_count = 0;
 	test_req->tx_rate = 0;
+	test_req->chanfreq = 0;
 	test_req->timestamp = qdf_get_log_timestamp();
 	test_req->session_id = 12345; /* Test session ID */
 

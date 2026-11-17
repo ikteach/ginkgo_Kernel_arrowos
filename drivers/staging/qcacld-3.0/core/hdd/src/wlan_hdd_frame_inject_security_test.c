@@ -85,6 +85,7 @@ QDF_STATUS hdd_test_capability_checking(struct hdd_adapter *adapter)
 	test_req.tx_flags = 0;
 	test_req.retry_count = 0;
 	test_req.tx_rate = 0;
+	test_req.chanfreq = 0;
 	test_req.timestamp = qdf_get_log_timestamp();
 	test_req.session_id = 99999;
 
@@ -252,6 +253,7 @@ QDF_STATUS hdd_test_rate_limiting_attack_scenarios(struct hdd_adapter *adapter)
 	test_req.tx_flags = 0;
 	test_req.retry_count = 0;
 	test_req.tx_rate = 0;
+	test_req.chanfreq = 0;
 
 	/* Test 1: Burst attack scenario */
 	hdd_security_test_debug("Test 1: Burst attack scenario");
@@ -471,6 +473,7 @@ QDF_STATUS hdd_test_audit_logging_completeness(struct hdd_adapter *adapter)
 	test_req.tx_flags = 0;
 	test_req.retry_count = 0;
 	test_req.tx_rate = 0;
+	test_req.chanfreq = 0;
 
 	/* Test 1: Permission denial logging */
 	hdd_security_test_debug("Test 1: Permission denial logging");
